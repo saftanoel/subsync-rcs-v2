@@ -1,5 +1,59 @@
 # SubSync
 
+## RCS V2 Working Snapshot
+
+SubSync is an existing personal project that I developed before the Alignerr
+RCS V2 submission. It started as university coursework (MPP, Systems and
+Software Engineering), and I then continued developing it independently. Its
+development history, kept in the original `subsync-app` repository, predates
+the RCS V2 submission.
+
+This repository is **not** a new application created for RCS V2, and it is
+**not** a GitHub fork. It is a standalone repository that holds a clean
+snapshot of the existing project, prepared as a stable, isolated working
+baseline for Alignerr Realistic Coding Sessions (RCS) V2.
+
+From December 16, 2026 onward, this is the repository intended for RCS V2
+development sessions and related project work. Future RCS V2 changes should be
+made here, not in the original, historical development repository.
+
+### Where the snapshot comes from
+
+- **Original repository:** `subsync-app`, which remains separate as the
+  historical development repository.
+- **Base commit:** `51460363491f4214f28711b73adffa707082195f`, on the original
+  repository's local `main` branch.
+- **Preparation branch:** `rcs/v2-baseline`, at
+  `7b1cfe57ab66684bd4c5d540e0a567bc44220e6c` when the snapshot was prepared.
+- **Uncommitted preparation changes:** the exported working tree also
+  contained intentional changes that had not been committed: dependency
+  updates, documentation, third-party notices and the removal of two unused
+  files.
+
+The RCS baseline was prepared locally and was not pushed to the original
+repository. The original repository's public `main` branch reflects an earlier
+state of the project. It does not contain this RCS baseline and is not
+identical to this snapshot.
+
+### Why the history starts with one commit
+
+This repository starts with a single parentless commit,
+`ba5de63c5a19e138fe9411c35a29700bf5f83e66`. The snapshot was deliberately
+published with a clean, independent Git history, and the original
+repository's commits were not imported. Besides the exported working tree,
+that commit adds the root `LICENSE` and the snapshot-specific README text.
+
+The commit records the packaging and publication of the prepared snapshot on
+December 16, 2026. It is not the date SubSync was created, and it does not
+represent the project's development history.
+
+The original `subsync-app` repository is maintained separately as the
+historical development repository. Its public `main` branch represents an
+earlier published state. The local `rcs/v2-baseline` preparation branch was
+never pushed to GitHub and is not included in this snapshot.
+
+## Overview
+
 SubSync is a full-stack personal subscription and recurring-expense manager.
 Users register, log in and keep track of their own subscriptions (service,
 category, cost, billing cycle, next payment date, value rating) and the
@@ -9,13 +63,8 @@ payments made for each one, with dashboard totals and charts.
 - **Frontend:** React 18, TypeScript, Vite 7, Tailwind CSS, shadcn/ui components, Framer Motion, Recharts
 - **Tests:** pytest (backend), Vitest + Testing Library (frontend), Playwright smoke tests (optional)
 
-This repository is a **clean submission snapshot** of the existing SubSync
-project: it contains the current state of its `rcs/v2-baseline` branch, a
-**local, offline baseline** prepared for Alignerr Realistic Coding Sessions
-(RCS) V2. It runs entirely on one machine and does not use any hosted service.
-The snapshot was created as a single initial commit; this does not mean the
-codebase was written in one commit. The project's development history remains
-in the original, separate repository (see "Provenance").
+The RCS V2 baseline in this repository is **local and offline**: it runs
+entirely on one machine and does not use any hosted service.
 
 ---
 
@@ -45,9 +94,10 @@ SubSync project license (see "License" below) does not relicense those files.
 **Lovable terms.** The exact Lovable terms that applied when the scaffold was
 generated have not yet been established and are still being investigated.
 
-The `rcs/v2-baseline` branch was prepared from local commit `5146036` of the
-original repository, whose `main` branch preserves the full development
-history. That history is not included in this snapshot.
+The RCS baseline was prepared on the `rcs/v2-baseline` branch of the original
+`subsync-app` repository, starting from local commit `5146036`. See "RCS V2
+Working Snapshot" above for the exact commits. The original repository's
+development history is not included in this snapshot.
 
 ---
 
@@ -65,14 +115,14 @@ history. That history is not included in this snapshot.
 - WebSocket live updates (`/ws`, token required).
 - Repeatable synthetic seed data.
 
-## Removed or disabled in this branch
+## Removed or disabled in this baseline
 
 To keep the RCS baseline away from security-focused functionality, the
-following **pre-existing** features were **removed from this branch only**.
-They remain in the history on the original repository's `main` branch. This
-is a technical preparation choice
-("Option 2"); whether it is required or sufficient under the RCS policy has
-**not been confirmed by Alignerr** (see below).
+following **pre-existing** features were **removed from the RCS baseline
+only**. They are not part of this snapshot; they remain in the development
+history of the original `subsync-app` repository. This is a technical
+preparation choice ("Option 2"); whether it is required or sufficient under
+the RCS policy has **not been confirmed by Alignerr** (see below).
 
 | Removed | Notes |
 |---|---|
@@ -100,10 +150,12 @@ is a technical preparation choice
 
 ### Validated versions
 
-The results below come from fresh installs in a clean export of this branch's
-final dependency baseline, on one macOS (Apple Silicon) machine, on
-December 16, 2026. Other operating systems, other Python and Node versions,
-and deployment environments have not been tested.
+The results below come from fresh installs in a clean export of the prepared
+RCS baseline's final dependencies, on one macOS (Apple Silicon) machine, on
+December 16, 2026. Before publication, the backend, Vitest, TypeScript,
+ESLint, build, Playwright smoke and npm audit checks were repeated on a clean
+copy of this snapshot, with the same results. Other operating systems, other
+Python and Node versions, and deployment environments have not been tested.
 
 - **Backend, Python 3.12.16.** `pip install -r requirements-dev.txt`
   completed without errors, `pip check` reported no broken requirements, and
@@ -165,8 +217,8 @@ which must set `SECRET_KEY`. The API documentation is at
 **Database.** By default the backend uses `backend/var/subsync_dev.db`. The
 directory is created automatically and ignored by git. Set `DATABASE_URL` to
 use another location. The application refuses to use the database files from
-before this branch, `backend/subsync.db` and `subsync.db` at the repository
-root, including when they are named with a relative URL such as
+before the RCS baseline, `backend/subsync.db` and `subsync.db` at the
+repository root, including when they are named with a relative URL such as
 `sqlite:///./subsync.db`. The check compares paths and file metadata only; it
 never opens either file.
 
@@ -256,13 +308,17 @@ These are existing gaps, documented rather than fixed in this baseline:
 ## Open RCS eligibility questions (not yet confirmed by Alignerr)
 
 1. May existing defensive features stay in a project if no session work
-   touches them, or must they be removed? Is removal on a branch, with `main`
-   preserved, acceptable?
+   touches them, or must they be removed? Is removal in the RCS baseline,
+   with the original history kept in the separate `subsync-app` repository,
+   acceptable?
 2. Does the coursework origin, together with the Lovable frontend scaffold,
    affect eligibility?
-3. Should the project be submitted as this branch with its full history, or
-   as a clean snapshot repository?
-4. Is history that contains retired development credentials acceptable?
+3. Should the project be submitted with its full development history, or as a
+   clean snapshot repository? This repository follows the clean-snapshot
+   approach; Alignerr has not confirmed a preference.
+4. Is history that contains retired development credentials acceptable? This
+   concerns the original repository's history, which is not included in this
+   snapshot.
 5. Do the RCS package mirrors carry the required Python and npm packages, and
    are exact pins or ranges preferred?
 6. Which exact Node 22.x version is installed? Is a Chromium build available
