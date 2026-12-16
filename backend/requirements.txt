@@ -1,0 +1,23 @@
+# Direct runtime dependencies of the SubSync backend.
+# Target: Python 3.12. Validated on Python 3.12.16: installs cleanly, pip
+# check reports no broken requirements, and the 63 backend tests pass
+# (earlier runs used Python 3.9.6). Ranges are bounded so an offline mirror
+# can satisfy them with any recent release in each series.
+fastapi>=0.115,<0.130
+uvicorn>=0.30,<0.40
+websockets>=12,<16
+SQLAlchemy>=2.0.30,<2.1
+alembic>=1.13,<1.17
+strawberry-graphql>=0.250,<0.290
+# strawberry-graphql 0.289.x allows graphql-core 3.3, which no longer exports
+# graphql.execution.ExecutionContext (ImportError on startup). Keep 3.2.
+graphql-core>=3.2,<3.3
+pydantic>=2.7,<3
+PyJWT>=2.8,<3
+python-multipart>=0.0.9,<0.1
+Faker>=25,<38
+# passlib 1.7.4 predates bcrypt 4.x: bcrypt 4.0 removed the __about__
+# version attribute passlib reads (logged error on first hash) and 4.1+
+# rejects passlib's >72-byte self-test. Keep bcrypt on the 3.2 series.
+passlib==1.7.4
+bcrypt>=3.2.2,<4.0
