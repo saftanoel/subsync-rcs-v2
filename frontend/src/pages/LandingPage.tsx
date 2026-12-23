@@ -161,7 +161,7 @@ export default function LandingPage() {
               </div>
             </div>
             <div className={cn('mt-8', 'border-t', 'border-border/40', 'pt-6', 'text-center', 'text-sm', 'text-muted-foreground')}>
-              &copy; {new Date().getFullYear()} SubSync. All rights reserved.
+              &copy; 2026 George-Manuel Safta. SubSync project code is licensed under MIT.
             </div>
           </div>
         </footer>

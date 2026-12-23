@@ -70,29 +70,61 @@ entirely on one machine and does not use any hosted service.
 
 ## Provenance
 
-SubSync is my personal project. I conceived it and wrote the backend and the
-application logic myself. It started as coursework for a university course
-(MPP, Systems/Software Engineering), and I continued it independently
-afterwards. No university, professor, teammate or third party owns the code.
+SubSync is my personal project. I conceived it and wrote the backend myself.
+The frontend started from code generated with Lovable, described below, which
+I have since modified and extended. The project started as coursework for a
+university course (MPP, Systems/Software Engineering), and I continued it
+independently afterwards. No university, professor or teammate owns the code.
+Third-party material in the project is described below.
 
-**Frontend scaffold attribution.** The frontend was initially generated from a
-[Lovable](https://lovable.dev) React + Vite + shadcn/ui template. That
-scaffold supplied the project layout, the UI component library under
-`frontend/src/components/ui/`, and tooling configuration (Vite, Tailwind,
-ESLint, TypeScript). The application features built on top of it —
-subscription management, payments, the API integration, contexts and pages —
-are my own work. Leftover template metadata was removed and the package was
-renamed from the template default to `subsync-frontend`.
+**Frontend origin (Lovable).** The first version of the frontend was generated
+with [Lovable](https://lovable.dev), an AI app builder, in April 2026. The
+exact generation date was not recorded. The earliest record is the first
+commit of the original `subsync-app` repository,
+`01a8bd941f439f5209cf632103aa7f16c8935a3d`, dated April 2, 2026. That commit
+already contained the generated frontend at the repository root: the Vite,
+React, TypeScript and Tailwind setup, the shadcn/ui components, first versions
+of the SubSync pages, contexts and subscription components, the logo, and
+Lovable-specific development packages. The frontend was moved into
+`frontend/` on April 18, 2026.
+
+Since then I have modified most of the generated application files and added
+new ones, including the payment history, the API client and the theme toggle.
+Some generated files are still unchanged; they are listed in
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). The Lovable-specific
+packages and files (`lovable-tagger`, `lovable-agent-playwright-config`,
+`playwright-fixture.ts`, `public/placeholder.svg` and links to Lovable's Open
+Graph image) were removed in November 2026, and the package was renamed from
+the template default, `vite_react_shadcn_ts`, to `subsync-frontend`.
+
+**Lovable terms.** The Lovable Terms of Service in force in April 2026 were
+the version dated January 19, 2026, effective January 20, 2026. Under those
+terms, content and code generated through Lovable, including applications
+created with it, is "Customer Data". As between Lovable and the user, the user
+owns Customer Data and the AI Output generated through the service, subject to
+third-party rights in underlying models, training data or outputs. Lovable
+keeps ownership of its own platform, tools and templates ("Lovable
+Materials"), which exclude Customer Data. The terms also give Lovable a
+licence to use Customer Data, other than personal data, for its own business
+purposes unless the user opts out.
+
+On that basis I treat the SubSync code generated for this project as mine and
+license it under MIT with the rest of the project. The terms do not say
+whether generic starter files that are still unchanged are Customer Data or
+Lovable Materials, so that classification is unresolved, and no ownership of
+Lovable Materials is claimed. The Lovable terms give no rights in third-party
+material.
 
 **Third-party notices.** The UI component files that came with the scaffold
 (all of `frontend/src/components/ui/`, plus `frontend/src/hooks/use-toast.ts`,
 `frontend/src/hooks/use-mobile.tsx` and `frontend/src/lib/utils.ts`) are
 derived from [shadcn/ui](https://github.com/shadcn-ui/ui) and remain under its
-MIT license. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). The
-SubSync project license (see "License" below) does not relicense those files.
-
-**Lovable terms.** The exact Lovable terms that applied when the scaffold was
-generated have not yet been established and are still being investigated.
+MIT license. The logo was generated with an AI image tool; which tool was not
+recorded. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) (a copy for
+the frontend is in
+[`frontend/THIRD_PARTY_NOTICES.md`](frontend/THIRD_PARTY_NOTICES.md)). The
+SubSync project license (see "License" below) does not relicense third-party
+material.
 
 The RCS baseline was prepared on the `rcs/v2-baseline` branch of the original
 `subsync-app` repository, starting from local commit `5146036`. See "RCS V2
@@ -345,7 +377,7 @@ notices and licenses:
   installed from `frontend/package-lock.json` and `backend/requirements*.txt`
   and are distributed under their own licenses.
 
-The frontend was originally generated from a Lovable starter template, as
-disclosed under "Provenance". This license does not claim ownership of Lovable
-platform materials or of third-party code. The exact Lovable terms that applied
-when the scaffold was generated are still being investigated.
+The frontend began as code generated with Lovable in April 2026, as described
+under "Provenance". This license does not claim ownership of Lovable Materials
+or of third-party code, and it covers the logo only to the extent that I hold
+rights in it.
